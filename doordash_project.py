@@ -18,9 +18,9 @@ print_header("DOORDASH DELIVERY PREDICTOR 1.0")
 
 try:
     df = pd.read_csv('historical_data 2.csv')
-    print(f"✅ Dataset Loaded: {df.shape[0]:,} rows found.")
+    print(f" Dataset Loaded: {df.shape[0]:,} rows found.")
 except:
-    print("❌ ERROR: Could not find 'historical_data.csv'. Make sure it's in the same folder!")
+    print(" ERROR: Could not find 'historical_data.csv'. Make sure it's in the same folder!")
     exit()
 
 
@@ -48,15 +48,15 @@ mae = mean_absolute_error(y_test, y_pred)
 r2 = r2_score(y_test, y_pred)
 
 print_header("MODEL PERFORMANCE METRICS")
-print(f"📊 Accuracy (R² Score):   {r2:.4f}")
-print(f"⏱️  Avg. Error (MAE):      {mae/60:.2f} minutes")
-print(f"📈 Test Samples Used:     {len(X_test):,}")
+print(f" Accuracy (R² Score):   {r2:.4f}")
+print(f" Avg. Error (MAE):      {mae/60:.2f} minutes")
+print(f"Test Samples Used:     {len(X_test):,}")
 
 
 plt.figure(figsize=(10, 7))
 sns.heatmap(df_clean.corr(), annot=True, cmap='magma', fmt=".2f", linewidths=0.5)
 plt.title("How different factors relate to Delivery Time", fontsize=14, pad=20)
-print("\n🖼️  Opening Visualization 1: Feature Heatmap...")
+print("\n Opening Visualization 1: Feature Heatmap...")
 plt.show()
 
 
@@ -66,7 +66,7 @@ plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], color='#e74
 plt.xlabel("Actual Delivery Time (s)", fontsize=12)
 plt.ylabel("Model's Prediction (s)", fontsize=12)
 plt.title("Actual vs. Predicted Delivery Times\n(Closer to the red line = Better!)", fontsize=14)
-print("🖼️  Opening Visualization 2: Accuracy Check...")
+print(" Opening Visualization 2: Accuracy Check...")
 plt.show()
 
 print_header("PROJECT COMPLETE")

@@ -1,0 +1,5 @@
+.snapshots/
+.venv/
+__pycache__/
+.DS_Store
+historical_data 2.csv
